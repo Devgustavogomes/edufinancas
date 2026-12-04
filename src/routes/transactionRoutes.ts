@@ -1,5 +1,7 @@
 import { Router } from 'express';
-import { transactionController } from '../shared/container.ts';
+import { TransactionController } from '../controllers/transactionController.ts';
+import { TransactionRepository } from '../repositories/transactionRepository.ts';
+import { TransactionService } from '../services/transactionService.ts';
 import { authMiddleware } from '../shared/middleware/authMiddleware.ts';
 import { validateBody } from '../shared/middleware/validateMiddleware.ts';
 import {
@@ -8,6 +10,10 @@ import {
 } from '../shared/schemas/transactionSchema.ts';
 
 const router = Router();
+
+const transactionRepository = new TransactionRepository();
+const transactionService = new TransactionService(transactionRepository);
+const transactionController = new TransactionController(transactionService);
 
 router.use(authMiddleware);
 router.get('/', transactionController.list);
