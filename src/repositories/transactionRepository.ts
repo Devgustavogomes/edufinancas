@@ -58,6 +58,34 @@ export class TransactionRepository {
     return transaction;
   }
 
+  public findByIdAndUser(id: string, userId: string): Transaction | null {
+    const row = db
+      .prepare('SELECT * FROM transactions WHERE id = ? AND user_id = ?')
+      .get(id, userId) as unknown as TransactionRow | undefined;
+
+    return row ? mapRow(row) : null;
+  }
+
+  public updateByIdAndUser(transaction: Transaction): Transaction | null {
+    const result = db
+      .prepare(
+        `UPDATE transactions
+         SET description = ?, amount = ?, kind = ?, category = ?, date = ?
+         WHERE id = ? AND user_id = ?`
+      )
+      .run(
+        transaction.description,
+        transaction.amount,
+        transaction.kind,
+        transaction.category,
+        transaction.date,
+        transaction.id,
+        transaction.userId
+      );
+
+    return Number(result.changes) > 0 ? transaction : null;
+  }
+
   public deleteByIdAndUser(id: string, userId: string): boolean {
     const result = db
       .prepare('DELETE FROM transactions WHERE id = ? AND user_id = ?')

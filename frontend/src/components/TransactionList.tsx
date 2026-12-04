@@ -6,6 +6,7 @@ interface TransactionListProps {
   transactions: Transaction[];
   filterCategory: string;
   onFilterChange: (category: string) => void;
+  onEdit: (transaction: Transaction) => void;
   onRemove: (id: string) => Promise<void>;
 }
 
@@ -13,6 +14,7 @@ export function TransactionList({
   transactions,
   filterCategory,
   onFilterChange,
+  onEdit,
   onRemove
 }: TransactionListProps) {
   return (
@@ -73,13 +75,22 @@ export function TransactionList({
                       {isIncome ? '+' : '-'} {formatCurrency(item.amount)}
                     </td>
                     <td className="py-2.5 px-2.5 whitespace-nowrap text-right">
-                      <button
-                        type="button"
-                        onClick={() => onRemove(item.id)}
-                        className="bg-red-100 hover:bg-red-200 text-red-800 rounded px-2.5 py-1 text-xs font-medium cursor-pointer"
-                      >
-                        Remover
-                      </button>
+                      <div className="inline-flex gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => onEdit(item)}
+                          className="bg-gray-100 hover:bg-gray-200 text-gray-800 rounded px-2.5 py-1 text-xs font-medium cursor-pointer"
+                        >
+                          Editar
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onRemove(item.id)}
+                          className="bg-red-100 hover:bg-red-200 text-red-800 rounded px-2.5 py-1 text-xs font-medium cursor-pointer"
+                        >
+                          Remover
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );

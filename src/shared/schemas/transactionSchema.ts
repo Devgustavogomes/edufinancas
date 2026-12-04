@@ -7,3 +7,9 @@ export const createTransactionSchema = z.object({
   category: z.string().trim().min(1).default('Outros'),
   date: z.string().trim().optional()
 });
+
+export const updateTransactionSchema = createTransactionSchema
+  .partial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: 'Informe ao menos um campo para atualizar.'
+  });

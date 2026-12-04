@@ -23,8 +23,11 @@ export default function App() {
     analytics,
     filterCategory,
     setFilterCategory,
+    editingTransaction,
+    setEditingTransaction,
     authenticate,
     createTransaction,
+    updateTransaction,
     removeTransaction
   } = useFinanceData({
     token,
@@ -59,13 +62,19 @@ export default function App() {
 
         {activeTab === 'transactions' ? (
           <>
-            <TransactionForm onCreate={createTransaction} />
+            <TransactionForm
+              editingTransaction={editingTransaction}
+              onCreate={createTransaction}
+              onUpdate={updateTransaction}
+              onCancelEdit={() => setEditingTransaction(null)}
+            />
             <section className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
               <div className="lg:col-span-2">
                 <TransactionList
                   transactions={transactions}
                   filterCategory={filterCategory}
                   onFilterChange={setFilterCategory}
+                  onEdit={setEditingTransaction}
                   onRemove={removeTransaction}
                 />
               </div>

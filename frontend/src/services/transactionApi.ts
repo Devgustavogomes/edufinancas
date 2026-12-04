@@ -1,4 +1,8 @@
-import type { CreateTransactionPayload, Transaction } from '../types/transaction';
+import type {
+  CreateTransactionPayload,
+  Transaction,
+  UpdateTransactionPayload
+} from '../types/transaction';
 import type { HttpRequestFn } from './httpClient';
 
 export function createTransactionApi(request: HttpRequestFn) {
@@ -11,6 +15,12 @@ export function createTransactionApi(request: HttpRequestFn) {
     create: (payload: CreateTransactionPayload) =>
       request<Transaction>('/api/transactions', {
         method: 'POST',
+        body: JSON.stringify(payload)
+      }),
+
+    update: (id: string, payload: UpdateTransactionPayload) =>
+      request<Transaction>(`/api/transactions/${id}`, {
+        method: 'PUT',
         body: JSON.stringify(payload)
       }),
 

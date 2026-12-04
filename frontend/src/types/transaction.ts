@@ -16,3 +16,5 @@ export interface CreateTransactionPayload {
   category: string;
   date: string;
 }
+
+export type UpdateTransactionPayload = Partial<CreateTransactionPayload>;

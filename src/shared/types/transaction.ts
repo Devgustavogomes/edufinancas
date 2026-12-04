@@ -18,3 +18,5 @@ export interface CreateTransactionInput {
   category: string;
   date: string;
 }
+
+export type UpdateTransactionInput = Partial<CreateTransactionInput>;

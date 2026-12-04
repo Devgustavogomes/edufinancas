@@ -1,6 +1,10 @@
 import crypto from 'node:crypto';
 import { TransactionRepository } from '../repositories/transactionRepository.ts';
-import type { CreateTransactionInput, Transaction } from '../shared/types/transaction.ts';
+import type {
+  CreateTransactionInput,
+  Transaction,
+  UpdateTransactionInput
+} from '../shared/types/transaction.ts';
 
 export class TransactionService {
   private readonly repository: TransactionRepository;
@@ -26,6 +30,24 @@ export class TransactionService {
     };
 
     return this.repository.create(transaction);
+  }
+
+  public update(userId: string, id: string, input: UpdateTransactionInput): Transaction | null {
+    const existing = this.repository.findByIdAndUser(id, userId);
+    if (!existing) {
+      return null;
+    }
+
+    const updated: Transaction = {
+      ...existing,
+      description: input.description ?? existing.description,
+      amount: input.amount !== undefined ? Number(input.amount.toFixed(2)) : existing.amount,
+      kind: input.kind ?? existing.kind,
+      category: input.category ?? existing.category,
+      date: input.date || existing.date
+    };
+
+    return this.repository.updateByIdAndUser(updated);
   }
 
   public remove(userId: string, id: string): boolean {

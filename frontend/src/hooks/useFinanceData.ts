@@ -6,7 +6,11 @@ import { createSummaryApi } from '../services/summaryApi';
 import { createTransactionApi } from '../services/transactionApi';
 import type { AlertType } from '../types/alert';
 import type { ActiveTab, AnalyticsResponse, FinanceSummary } from '../types/analytics';
-import type { CreateTransactionPayload, Transaction } from '../types/transaction';
+import type {
+  CreateTransactionPayload,
+  Transaction,
+  UpdateTransactionPayload
+} from '../types/transaction';
 import type { User } from '../types/user';
 
 interface UseFinanceDataParams {
@@ -43,6 +47,7 @@ export function useFinanceData({
   const [summary, setSummary] = useState<FinanceSummary>(EMPTY_SUMMARY);
   const [analytics, setAnalytics] = useState<AnalyticsResponse>(EMPTY_ANALYTICS);
   const [filterCategory, setFilterCategory] = useState('');
+  const [editingTransaction, setEditingTransaction] = useState<Transaction | null>(null);
 
   const apis = useMemo(() => {
     const request = createHttpClient(token, onLogout);
@@ -111,17 +116,34 @@ export function useFinanceData({
     [apis, onNotify, refresh]
   );
 
+  const updateTransaction = useCallback(
+    async (id: string, payload: UpdateTransactionPayload) => {
+      try {
+        await apis.transactions.update(id, payload);
+        setEditingTransaction(null);
+        onNotify('Lançamento atualizado.');
+        await refresh();
+      } catch (err) {
+        onNotify(err instanceof Error ? err.message : 'Erro ao atualizar.', 'erro');
+      }
+    },
+    [apis, onNotify, refresh]
+  );
+
   const removeTransaction = useCallback(
     async (id: string) => {
       try {
         await apis.transactions.remove(id);
+        if (editingTransaction?.id === id) {
+          setEditingTransaction(null);
+        }
         onNotify('Lançamento removido.');
         await refresh();
       } catch (err) {
         onNotify(err instanceof Error ? err.message : 'Erro ao remover.', 'erro');
       }
     },
-    [apis, onNotify, refresh]
+    [apis, editingTransaction, onNotify, refresh]
   );
 
   return {
@@ -130,8 +152,11 @@ export function useFinanceData({
     analytics,
     filterCategory,
     setFilterCategory,
+    editingTransaction,
+    setEditingTransaction,
     authenticate,
     createTransaction,
+    updateTransaction,
     removeTransaction
   };
 }

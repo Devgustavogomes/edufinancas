@@ -1,7 +1,7 @@
 import type { Response } from 'express';
 import { TransactionService } from '../services/transactionService.ts';
 import type { AuthenticatedRequest } from '../shared/middleware/authMiddleware.ts';
-import type { CreateTransactionInput } from '../shared/types/transaction.ts';
+import type { CreateTransactionInput, UpdateTransactionInput } from '../shared/types/transaction.ts';
 
 export class TransactionController {
   private readonly service: TransactionService;
@@ -23,6 +23,19 @@ export class TransactionController {
       const message = error instanceof Error ? error.message : 'Erro ao registrar lancamento.';
       res.status(400).json({ error: message });
     }
+  };
+
+  public update = (req: AuthenticatedRequest, res: Response): void => {
+    const updated = this.service.update(
+      req.user!.id,
+      String(req.params.id),
+      req.body as UpdateTransactionInput
+    );
+    if (!updated) {
+      res.status(404).json({ error: 'Lancamento nao encontrado.' });
+      return;
+    }
+    res.status(200).json(updated);
   };
 
   public remove = (req: AuthenticatedRequest, res: Response): void => {
