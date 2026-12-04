@@ -10,17 +10,28 @@ import { createApiClient } from './services/api';
 import type {
   ActiveTab,
   CreateTransactionPayload,
+  DailyPoint,
   FinanceSummary,
   Transaction,
   User
 } from './types/finance';
+
+interface AnalyticsResponse {
+  daily: DailyPoint[];
+  byCategory: Record<string, number>;
+  totalCount: number;
+}
 
 export default function App() {
   const [token, setToken] = useState<string>(() => localStorage.getItem('edufinancas_token') || '');
   const [user, setUser] = useState<User | null>(null);
   const [activeTab, setActiveTab] = useState<ActiveTab>('transactions');
   const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [allTransactions, setAllTransactions] = useState<Transaction[]>([]);
+  const [analytics, setAnalytics] = useState<AnalyticsResponse>({
+    daily: [],
+    byCategory: {},
+    totalCount: 0
+  });
   const [summary, setSummary] = useState<FinanceSummary>({
     totalIncome: 0,
     totalExpense: 0,
@@ -40,7 +51,7 @@ export default function App() {
     setToken('');
     setUser(null);
     setTransactions([]);
-    setAllTransactions([]);
+    setAnalytics({ daily: [], byCategory: {}, totalCount: 0 });
   }, []);
 
   const apiFetch = useMemo(() => createApiClient(token, logout), [token, logout]);
@@ -48,16 +59,16 @@ export default function App() {
   const loadDashboard = useCallback(
     async (selectedCategory = filterCategory) => {
       const query = selectedCategory ? `?category=${encodeURIComponent(selectedCategory)}` : '';
-      const [meRes, txRes, allTxRes, sumRes] = await Promise.all([
+      const [meRes, txRes, sumRes, analyticsRes] = await Promise.all([
         apiFetch<{ user: User }>('/api/auth/me'),
         apiFetch<Transaction[]>(`/api/transactions${query}`),
-        apiFetch<Transaction[]>('/api/transactions'),
-        apiFetch<FinanceSummary>('/api/summary')
+        apiFetch<FinanceSummary>('/api/summary'),
+        apiFetch<AnalyticsResponse>('/api/analytics')
       ]);
       setUser(meRes.user);
       setTransactions(txRes);
-      setAllTransactions(allTxRes);
       setSummary(sumRes);
+      setAnalytics(analyticsRes);
     },
     [apiFetch, filterCategory]
   );
@@ -66,7 +77,7 @@ export default function App() {
     if (token) {
       loadDashboard().catch(() => {});
     }
-  }, [token, loadDashboard]);
+  }, [token, activeTab, loadDashboard]);
 
   async function handleAuth(
     mode: 'login' | 'register',
@@ -146,7 +157,11 @@ export default function App() {
             </section>
           </>
         ) : (
-          <AnalyticsView transactions={allTransactions} byCategory={summary.byCategory} />
+          <AnalyticsView
+            dailyPoints={analytics.daily}
+            byCategory={analytics.byCategory}
+            totalCount={analytics.totalCount}
+          />
         )}
       </main>
     </>

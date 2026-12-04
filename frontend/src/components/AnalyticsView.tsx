@@ -1,21 +1,24 @@
-import type { Transaction } from '../types/finance';
-import { buildDailySeries, formatCurrency, formatDate, getCategoryLabel } from '../utils/format';
+import type { DailyPoint } from '../types/finance';
+import { formatCurrency, formatDate, getCategoryLabel } from '../utils/format';
 import { TimeChart } from './TimeChart';
 
 interface AnalyticsViewProps {
-  transactions: Transaction[];
+  dailyPoints: DailyPoint[];
   byCategory: Record<string, number>;
+  totalCount: number;
 }
 
-export function AnalyticsView({ transactions, byCategory }: AnalyticsViewProps) {
-  const dailyPoints = buildDailySeries(transactions);
+export function AnalyticsView({ dailyPoints, byCategory, totalCount }: AnalyticsViewProps) {
   const categoryEntries = Object.entries(byCategory || {});
   const maxCategoryExpense = Math.max(1, ...categoryEntries.map(([, total]) => total));
 
   return (
     <section className="analytics-grid">
       <div className="bloco">
-        <h2>Entradas e Gastos ao Longo do Tempo</h2>
+        <div className="cabecalho-lista">
+          <h2>Entradas e Gastos ao Longo do Tempo</h2>
+          <span className="rotulo">{totalCount} lançamento(s) analisado(s)</span>
+        </div>
         <TimeChart points={dailyPoints} />
       </div>
 

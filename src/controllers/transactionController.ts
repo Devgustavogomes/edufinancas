@@ -19,6 +19,10 @@ export class TransactionController {
     res.status(200).json(this.service.getSummary(req.user!.id));
   };
 
+  public analytics = (req: AuthenticatedRequest, res: Response): void => {
+    res.status(200).json(this.service.getAnalytics(req.user!.id));
+  };
+
   public create = (req: AuthenticatedRequest, res: Response): void => {
     try {
       const created = this.service.create(req.user!.id, req.body as CreateTransactionInput);
