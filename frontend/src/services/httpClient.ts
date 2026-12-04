@@ -1,5 +1,7 @@
-export function createApiClient(token: string, onUnauthorized: () => void) {
-  return async function apiFetch<T = unknown>(url: string, options: RequestInit = {}): Promise<T> {
+export type HttpRequestFn = <T>(url: string, options?: RequestInit) => Promise<T>;
+
+export function createHttpClient(token: string, onUnauthorized: () => void): HttpRequestFn {
+  return async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
     const response = await fetch(url, {
       cache: 'no-store',
       ...options,

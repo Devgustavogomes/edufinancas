@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
+import type { AlertMessage } from '../types/alert';
+import { AlertBanner } from './AlertBanner';
 
 interface AuthFormProps {
-  alert: { text: string; type: 'sucesso' | 'erro' } | null;
+  alert: AlertMessage | null;
   onSubmit: (
     mode: 'login' | 'register',
     payload: { name?: string; email: string; password: string }
@@ -27,17 +29,9 @@ export function AuthForm({ alert, onSubmit }: AuthFormProps) {
           {authMode === 'login' ? 'Entrar na conta' : 'Criar conta'}
         </h2>
 
-        {alert && (
-          <div
-            className={`px-4 py-3 rounded text-sm mb-3 ${
-              alert.type === 'sucesso'
-                ? 'bg-emerald-100 text-emerald-800'
-                : 'bg-red-100 text-red-800'
-            }`}
-          >
-            {alert.text}
-          </div>
-        )}
+        <div className="mb-3">
+          <AlertBanner alert={alert} />
+        </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           {authMode === 'register' && (

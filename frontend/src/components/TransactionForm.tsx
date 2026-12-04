@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { CATEGORIES } from '../types/category';
 import type { CreateTransactionPayload, TransactionKind } from '../types/transaction';
+import { getTodayIsoDate } from '../utils/format';
 
 interface TransactionFormProps {
   onCreate: (payload: CreateTransactionPayload) => Promise<void>;
@@ -11,7 +12,7 @@ export function TransactionForm({ onCreate }: TransactionFormProps) {
   const [amount, setAmount] = useState('');
   const [kind, setKind] = useState<TransactionKind>('expense');
   const [category, setCategory] = useState('Alimentacao');
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(getTodayIsoDate);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
