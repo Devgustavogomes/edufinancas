@@ -1,14 +1,14 @@
-import { TransactionRepository } from '../repositories/transactionRepository.ts';
+import type { TransactionRepository } from '../repositories/transactionRepository.ts';
 import type { AnalyticsResponse } from '../shared/types/summary.ts';
-import { SummaryService } from './summaryService.ts';
+import type { SummaryService } from './summaryService.ts';
 
 export class AnalyticsService {
   private readonly repository: TransactionRepository;
   private readonly summaryService: SummaryService;
 
-  constructor() {
-    this.repository = new TransactionRepository();
-    this.summaryService = new SummaryService();
+  constructor(repository: TransactionRepository, summaryService: SummaryService) {
+    this.repository = repository;
+    this.summaryService = summaryService;
   }
 
   public getAnalytics(userId: string): AnalyticsResponse {

@@ -1,11 +1,11 @@
-import { TransactionRepository } from '../repositories/transactionRepository.ts';
+import type { TransactionRepository } from '../repositories/transactionRepository.ts';
 import type { FinanceSummary } from '../shared/types/summary.ts';
 
 export class SummaryService {
   private readonly repository: TransactionRepository;
 
-  constructor() {
-    this.repository = new TransactionRepository();
+  constructor(repository: TransactionRepository) {
+    this.repository = repository;
   }
 
   public getSummary(userId: string): FinanceSummary {

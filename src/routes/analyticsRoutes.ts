@@ -1,11 +1,10 @@
 import { Router } from 'express';
-import { AnalyticsController } from '../controllers/analyticsController.ts';
+import { analyticsController } from '../shared/container.ts';
 import { authMiddleware } from '../shared/middleware/authMiddleware.ts';
 
 const router = Router();
-const controller = new AnalyticsController();
 
 router.use(authMiddleware);
-router.get('/', controller.get);
+router.get('/', analyticsController.get);
 
 export default router;

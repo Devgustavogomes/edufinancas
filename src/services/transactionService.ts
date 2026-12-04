@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { TransactionRepository } from '../repositories/transactionRepository.ts';
+import type { TransactionRepository } from '../repositories/transactionRepository.ts';
 import type {
   CreateTransactionInput,
   Transaction,
@@ -9,8 +9,8 @@ import type {
 export class TransactionService {
   private readonly repository: TransactionRepository;
 
-  constructor() {
-    this.repository = new TransactionRepository();
+  constructor(repository: TransactionRepository) {
+    this.repository = repository;
   }
 
   public list(userId: string, category?: string): Transaction[] {

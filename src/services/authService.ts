@@ -1,13 +1,13 @@
 import crypto from 'node:crypto';
 import { hashPassword, signToken, verifyPassword } from '../shared/auth/jwt.ts';
-import { UserRepository } from '../repositories/userRepository.ts';
+import type { UserRepository } from '../repositories/userRepository.ts';
 import type { User } from '../shared/types/user.ts';
 
 export class AuthService {
   private readonly userRepository: UserRepository;
 
-  constructor() {
-    this.userRepository = new UserRepository();
+  constructor(userRepository: UserRepository) {
+    this.userRepository = userRepository;
   }
 
   public register(name: string, email: string, password: string): { token: string; user: User } {

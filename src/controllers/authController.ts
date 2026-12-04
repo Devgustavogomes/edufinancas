@@ -1,12 +1,12 @@
 import type { Request, Response } from 'express';
+import type { AuthService } from '../services/authService.ts';
 import type { AuthenticatedRequest } from '../shared/middleware/authMiddleware.ts';
-import { AuthService } from '../services/authService.ts';
 
 export class AuthController {
   private readonly service: AuthService;
 
-  constructor() {
-    this.service = new AuthService();
+  constructor(service: AuthService) {
+    this.service = service;
   }
 
   public register = (req: Request, res: Response): void => {

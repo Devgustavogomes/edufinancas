@@ -1,12 +1,12 @@
 import type { Response } from 'express';
-import { SummaryService } from '../services/summaryService.ts';
+import type { SummaryService } from '../services/summaryService.ts';
 import type { AuthenticatedRequest } from '../shared/middleware/authMiddleware.ts';
 
 export class SummaryController {
   private readonly service: SummaryService;
 
-  constructor() {
-    this.service = new SummaryService();
+  constructor(service: SummaryService) {
+    this.service = service;
   }
 
   public get = (req: AuthenticatedRequest, res: Response): void => {

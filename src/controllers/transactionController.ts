@@ -1,13 +1,16 @@
 import type { Response } from 'express';
-import { TransactionService } from '../services/transactionService.ts';
+import type { TransactionService } from '../services/transactionService.ts';
 import type { AuthenticatedRequest } from '../shared/middleware/authMiddleware.ts';
-import type { CreateTransactionInput, UpdateTransactionInput } from '../shared/types/transaction.ts';
+import type {
+  CreateTransactionInput,
+  UpdateTransactionInput
+} from '../shared/types/transaction.ts';
 
 export class TransactionController {
   private readonly service: TransactionService;
 
-  constructor() {
-    this.service = new TransactionService();
+  constructor(service: TransactionService) {
+    this.service = service;
   }
 
   public list = (req: AuthenticatedRequest, res: Response): void => {
