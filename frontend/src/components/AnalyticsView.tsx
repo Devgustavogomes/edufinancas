@@ -25,36 +25,38 @@ export function AnalyticsView({ dailyPoints, byCategory, totalCount }: Analytics
       <div className="grade-dupla">
         <div className="bloco">
           <h2>Evolução Diária do Saldo</h2>
-          <table>
-            <thead>
-              <tr>
-                <th>Data</th>
-                <th>Entradas</th>
-                <th>Gastos</th>
-                <th>Saldo Acumulado</th>
-              </tr>
-            </thead>
-            <tbody>
-              {dailyPoints.length === 0 ? (
+          <div className="tabela-wrap">
+            <table>
+              <thead>
                 <tr>
-                  <td colSpan={4} className="vazio">
-                    Sem movimentações registradas.
-                  </td>
+                  <th>Data</th>
+                  <th>Entradas</th>
+                  <th>Gastos</th>
+                  <th>Saldo Acumulado</th>
                 </tr>
-              ) : (
-                dailyPoints.map((point) => (
-                  <tr key={point.date}>
-                    <td>{formatDate(point.date)}</td>
-                    <td className="positivo">{formatCurrency(point.income)}</td>
-                    <td className="negativo">{formatCurrency(point.expense)}</td>
-                    <td>
-                      <strong>{formatCurrency(point.balance)}</strong>
+              </thead>
+              <tbody>
+                {dailyPoints.length === 0 ? (
+                  <tr>
+                    <td colSpan={4} className="vazio">
+                      Sem movimentações registradas.
                     </td>
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                ) : (
+                  dailyPoints.map((point) => (
+                    <tr key={point.date}>
+                      <td>{formatDate(point.date)}</td>
+                      <td className="positivo">{formatCurrency(point.income)}</td>
+                      <td className="negativo">{formatCurrency(point.expense)}</td>
+                      <td>
+                        <strong>{formatCurrency(point.balance)}</strong>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div className="bloco">

@@ -27,49 +27,51 @@ export function TransactionList({
           ))}
         </select>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Data</th>
-            <th>Descrição</th>
-            <th>Categoria</th>
-            <th>Valor</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {transactions.length === 0 ? (
+      <div className="tabela-wrap">
+        <table>
+          <thead>
             <tr>
-              <td colSpan={5} className="vazio">
-                Nenhum lançamento encontrado.
-              </td>
+              <th>Data</th>
+              <th>Descrição</th>
+              <th>Categoria</th>
+              <th>Valor</th>
+              <th></th>
             </tr>
-          ) : (
-            transactions.map((item) => {
-              const isIncome = item.kind === 'income';
-              return (
-                <tr key={item.id}>
-                  <td>{formatDate(item.date)}</td>
-                  <td>{item.description}</td>
-                  <td>{getCategoryLabel(item.category)}</td>
-                  <td className={isIncome ? 'positivo' : 'negativo'}>
-                    {isIncome ? '+' : '-'} {formatCurrency(item.amount)}
-                  </td>
-                  <td>
-                    <button
-                      type="button"
-                      className="btn-remover"
-                      onClick={() => onRemove(item.id)}
-                    >
-                      Remover
-                    </button>
-                  </td>
-                </tr>
-              );
-            })
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {transactions.length === 0 ? (
+              <tr>
+                <td colSpan={5} className="vazio">
+                  Nenhum lançamento encontrado.
+                </td>
+              </tr>
+            ) : (
+              transactions.map((item) => {
+                const isIncome = item.kind === 'income';
+                return (
+                  <tr key={item.id}>
+                    <td>{formatDate(item.date)}</td>
+                    <td>{item.description}</td>
+                    <td>{getCategoryLabel(item.category)}</td>
+                    <td className={isIncome ? 'positivo' : 'negativo'}>
+                      {isIncome ? '+' : '-'} {formatCurrency(item.amount)}
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        className="btn-remover"
+                        onClick={() => onRemove(item.id)}
+                      >
+                        Remover
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

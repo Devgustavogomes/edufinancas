@@ -256,6 +256,12 @@ body {
   margin-bottom: 0;
 }
 
+.tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -267,6 +273,7 @@ td {
   text-align: left;
   padding: 9px 10px;
   border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
 }
 
 th {
@@ -383,4 +390,74 @@ th {
   text-align: center;
   color: #6b7280;
   padding: 16px;
+}
+
+@media (max-width: 640px) {
+  .topo {
+    padding: 14px 16px;
+  }
+
+  .topo-flex {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .usuario-barra {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-abas {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .aba-btn {
+    flex: 1;
+    text-align: center;
+    padding: 8px 10px;
+  }
+
+  .container {
+    margin: 16px auto;
+    padding: 0 12px;
+    gap: 14px;
+  }
+
+  .resumo {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .card,
+  .bloco {
+    padding: 14px;
+  }
+
+  .grade-form {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-form input,
+  .grade-form select,
+  .cabecalho-lista select,
+  .btn {
+    min-height: 42px;
+  }
+
+  .cabecalho-lista {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .cabecalho-lista select {
+    width: 100%;
+  }
+
+  .auth-container {
+    margin: 24px auto;
+    padding: 0 12px;
+  }
 }
