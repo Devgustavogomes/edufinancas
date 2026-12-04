@@ -1,0 +1,10 @@
+services:
+  edufinancas:
+    build: .
+    container_name: edufinancas-app
+    ports:
+      - "3010:3010"
+    environment:
+      - PORT=3010
+    volumes:
+      - ./data:/app/data
