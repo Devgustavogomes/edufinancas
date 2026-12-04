@@ -2,17 +2,17 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Evidências do Projeto - EduFinanças</title>
+  <title>Relatório e Evidências - EduFinanças</title>
   <style>
     @page {
       size: A4;
-      margin: 18mm 16mm;
+      margin: 16mm 15mm;
     }
     body {
       font-family: "Segoe UI", Arial, sans-serif;
       color: #1f2937;
       line-height: 1.5;
-      font-size: 11pt;
+      font-size: 10.5pt;
     }
     h1 {
       color: #1e3a5f;
@@ -23,18 +23,18 @@
     }
     h2 {
       color: #1e3a5f;
-      font-size: 14pt;
-      margin-top: 20px;
+      font-size: 13.5pt;
+      margin-top: 18px;
       margin-bottom: 8px;
     }
     h3 {
       color: #374151;
-      font-size: 11.5pt;
-      margin-top: 14px;
+      font-size: 11pt;
+      margin-top: 12px;
       margin-bottom: 4px;
     }
     p {
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     ul {
       margin: 6px 0 12px 20px;
@@ -42,12 +42,19 @@
     li {
       margin-bottom: 4px;
     }
+    .caixa {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
     .figura {
-      margin: 14px 0 22px 0;
+      margin: 12px 0 18px 0;
       page-break-inside: avoid;
       border: 1px solid #d1d5db;
       border-radius: 6px;
-      padding: 10px;
+      padding: 8px;
       background: #f9fafb;
     }
     .figura img {
@@ -57,7 +64,7 @@
       border: 1px solid #e5e7eb;
     }
     .legenda {
-      font-size: 9.5pt;
+      font-size: 9.2pt;
       color: #4b5563;
       margin-top: 6px;
     }
@@ -65,8 +72,8 @@
       background: #f3f4f6;
       border-left: 3px solid #2563eb;
       padding: 8px 12px;
-      margin-bottom: 10px;
-      font-size: 10.5pt;
+      margin-bottom: 8px;
+      font-size: 10pt;
     }
     .quebra {
       page-break-before: always;
@@ -74,22 +81,103 @@
   </style>
 </head>
 <body>
-  <h1>EduFinanças — Relatório de Evidências</h1>
+  <h1>EduFinanças — Relatório do Projeto e Evidências</h1>
   <p>
-    Este documento reúne as evidências práticas do desenvolvimento, uso e avaliação da plataforma
-    <strong>EduFinanças</strong>, criada em TypeScript, React e SQLite com foco em ajudar iniciantes
-    a registrar entradas, controlar gastos por categoria e acompanhar seu saldo mensal.
+    O <strong>EduFinanças</strong> é uma plataforma web desenvolvida de forma individual para ajudar pessoas iniciantes em finanças pessoais a controlar suas entradas e gastos do dia a dia de maneira simples, direta e acessível.
   </p>
 
-  <h2>1. Resumo das Atividades Realizadas</h2>
+  <h2>1. Sobre o Aplicativo e Propósito</h2>
+  <p>
+    Grande parte das pessoas que tentam começar a organizar o próprio dinheiro acaba desistindo na primeira semana ao se deparar com planilhas trabalhosas ou aplicativos cheios de termos técnicos, anúncios e funções complexas de investimento. O EduFinanças foi pensado para resolver exatamente essa barreira inicial: abrir o sistema, registrar um gasto ou entrada em poucos segundos e enxergar de forma imediata quanto já entrou, quanto saiu e quanto ainda resta de saldo.
+  </p>
+
+  <div class="caixa">
+    <h3>Principais Funcionalidades Implementadas</h3>
+    <ul>
+      <li><strong>Cadastro e Login com Autenticação JWT:</strong> cada usuário cria sua própria conta e acessa apenas os seus lançamentos, com senha protegida e token JWT.</li>
+      <li><strong>Resumo Financeiro Imediato:</strong> cards no topo da tela exibindo o total de Entradas, Gastos e Saldo atualizado em tempo real.</li>
+      <li><strong>CRUD Completo de Lançamentos:</strong> criação, listagem com filtro por categoria, edição de registros existentes e exclusão.</li>
+      <li><strong>Gastos por Categoria:</strong> agrupamento automático por categorias do dia a dia (<em>Alimentação, Transporte, Lazer, Educação, Renda e Outros</em>).</li>
+      <li><strong>Aba Analytics:</strong> gráfico de barras comparando entradas e gastos ao longo do tempo, tabela com a evolução diária do saldo acumulado e barras proporcionais com o peso de cada categoria.</li>
+      <li><strong>Layout Responsivo (Mobile e Desktop):</strong> interface feita em React com Tailwind CSS adaptada para uso no celular e no computador.</li>
+    </ul>
+  </div>
+
+  <h2>2. Arquitetura Técnica</h2>
   <ul>
-    <li>Desenvolvimento da API REST em TypeScript + Express com autenticação JWT e banco de dados local SQLite.</li>
-    <li>Criação da interface web em React com tela de login/cadastro e painel simplificado de lançamentos e resumo por categoria.</li>
-    <li>Testes práticos com contas simuladas de usuários iniciantes para validar o isolamento dos dados por usuário e a clareza das telas.</li>
-    <li>Aplicação de questionário informal com 10 perguntas para levantar impressões visuais, usabilidade e sugestões de melhoria.</li>
+    <li><strong>Back-end:</strong> Node.js com <strong>TypeScript</strong> e <strong>Express</strong>, organizado em camadas (<code>routes</code>, <code>controllers</code>, <code>services</code>, <code>repositories</code> e <code>shared</code>) com injeção de dependência, validação de entrada via <strong>Zod</strong>, autenticação com <strong>jsonwebtoken</strong> e suporte a <strong>CORS</strong>.</li>
+    <li><strong>Banco de Dados:</strong> <strong>SQLite</strong> local (<code>node:sqlite</code>) armazenando usuários e lançamentos isolados por <code>user_id</code>.</li>
+    <li><strong>Front-end:</strong> <strong>React + Vite + TypeScript + Tailwind CSS</strong>, componentizado com hooks customizados e camada de serviços separada por recurso.</li>
+    <li><strong>Execução em Container:</strong> empacotado com <strong>Dockerfile</strong> e <strong>Docker Compose</strong> com persistência do banco em volume local.</li>
   </ul>
 
-  <h2>2. Testemunhos de Participantes</h2>
+  <h2>3. Resumo das Atividades Desenvolvidas</h2>
+  <ul>
+    <li>Levantamento das dificuldades de iniciantes ao controlar gastos pessoais.</li>
+    <li>Desenvolvimento completo do back-end REST e do front-end responsivo em React.</li>
+    <li>Testes práticos com múltiplas contas de usuários simulados para validar o isolamento dos dados, o CRUD completo e os gráficos da aba Analytics.</li>
+    <li>Aplicação de questionário informal com 10 perguntas para avaliar usabilidade, visual, utilidade das funções e levantar sugestões de melhoria.</li>
+  </ul>
+
+  <div class="quebra"></div>
+  <h2>4. Evidências do Sistema em Funcionamento</h2>
+
+  <div class="figura">
+    <img src="file:///C:/Users/Gustavo/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mx9mu8y2-8aba98a8.png" alt="Tela de Login EduFinancas">
+    <div class="legenda">
+      <strong>Figura 1:</strong> Tela inicial de autenticação (Login e criação de conta) do EduFinanças.
+    </div>
+  </div>
+
+  <div class="figura">
+    <img src="file:///C:/Users/Gustavo/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mx9mukw9-a9567dc0.png" alt="Painel de Lancamentos Lucas Ferreira">
+    <div class="legenda">
+      <strong>Figura 2:</strong> Aba <em>Lançamentos</em> do usuário Lucas Ferreira, exibindo o resumo financeiro, formulário de cadastro/edição, tabela com ações (Editar/Remover) e gastos por categoria.
+    </div>
+  </div>
+
+  <div class="quebra"></div>
+
+  <div class="figura">
+    <img src="file:///C:/Users/Gustavo/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mx9mulvn-6558ab7a.png" alt="Aba Analytics Lucas Ferreira">
+    <div class="legenda">
+      <strong>Figura 3:</strong> Aba <em>Analytics</em> do usuário Lucas Ferreira com o gráfico de Entradas e Gastos ao longo do tempo, evolução diária do saldo e peso por categoria.
+    </div>
+  </div>
+
+  <div class="figura">
+    <img src="file:///C:/Users/Gustavo/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mx9mv3dl-95911b8d.png" alt="Painel de Lancamentos Mariana Costa">
+    <div class="legenda">
+      <strong>Figura 4:</strong> Aba <em>Lançamentos</em> da usuária Mariana Costa com seus próprios registros isolados no SQLite.
+    </div>
+  </div>
+
+  <div class="quebra"></div>
+
+  <div class="figura">
+    <img src="file:///C:/Users/Gustavo/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mx9mv45a-fd0eac1b.png" alt="Aba Analytics Mariana Costa">
+    <div class="legenda">
+      <strong>Figura 5:</strong> Aba <em>Analytics</em> da usuária Mariana Costa mostrando a evolução diária e o peso de cada categoria no seu orçamento.
+    </div>
+  </div>
+
+  <div class="figura">
+    <img src="file:///C:/Users/Gustavo/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mx9msx2m-19feb4f2.png" alt="Painel de Lancamentos Pedro Henrique">
+    <div class="legenda">
+      <strong>Figura 6:</strong> Aba <em>Lançamentos</em> do usuário Pedro Henrique registrando mesada, freela e gastos mensais.
+    </div>
+  </div>
+
+  <div class="quebra"></div>
+
+  <div class="figura">
+    <img src="file:///C:/Users/Gustavo/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mx9mtzd6-f790d65e.png" alt="Aba Analytics Pedro Henrique">
+    <div class="legenda">
+      <strong>Figura 7:</strong> Aba <em>Analytics</em> do usuário Pedro Henrique exibindo o histórico diário e a distribuição dos gastos por categoria.
+    </div>
+  </div>
+
+  <h2>5. Testemunhos de Participantes</h2>
   <div class="depoimento">
     <strong>Lucas Ferreira:</strong> "Achei bem limpo mano, em 5 segundos já botei o almoço lá. Vi logo que alimentação tava comendo meu dinheiro todo."
   </div>
@@ -100,49 +188,15 @@
     <strong>Pedro Henrique:</strong> "Eu sempre me perdia com o dinheiro que entrava de freela e os gastos da semana, aí jogando tudo lá eu sei na hora quanto ainda posso gastar sem apertar."
   </div>
 
-  <div class="quebra"></div>
-  <h2>3. Evidências do Sistema em Funcionamento (Telas Reais)</h2>
-
-  <div class="figura">
-    <img src="file:///C:/Users/Gustavo/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mx96cxry-963247e2.png" alt="Tela de Login EduFinancas">
-    <div class="legenda">
-      <strong>Figura 1:</strong> Tela inicial de autenticação (Login e criação de conta) do EduFinanças.
-    </div>
-  </div>
-
-  <div class="figura">
-    <img src="file:///C:/Users/Gustavo/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mx96d7oa-f68572bd.png" alt="Painel do usuário Lucas Ferreira">
-    <div class="legenda">
-      <strong>Figura 2:</strong> Painel do usuário <em>Lucas Ferreira</em> mostrando bolsa de estágio, gastos com iFood, Uber, lazer e educação, além do resumo por categoria.
-    </div>
-  </div>
-
-  <div class="quebra"></div>
-
-  <div class="figura">
-    <img src="file:///C:/Users/Gustavo/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mx96dh2s-c9d7c9df.png" alt="Painel da usuária Mariana Costa">
-    <div class="legenda">
-      <strong>Figura 3:</strong> Painel da usuária <em>Mariana Costa</em> com seus próprios lançamentos isolados via autenticação JWT e SQLite.
-    </div>
-  </div>
-
-  <div class="figura">
-    <img src="file:///C:/Users/Gustavo/.t3/userdata/browser-artifacts/browser-screenshot-localhost-mx96dqc8-e1088891.png" alt="Painel do usuário Pedro Henrique">
-    <div class="legenda">
-      <strong>Figura 4:</strong> Painel do usuário <em>Pedro Henrique</em> exibindo mesada, freela e controle de gastos mensais.
-    </div>
-  </div>
-
-  <div class="quebra"></div>
-  <h2>4. Síntese da Pesquisa de Avaliação (10 Perguntas)</h2>
+  <h2>6. Síntese da Pesquisa de Avaliação (10 Perguntas)</h2>
   <p>
-    Após testarem a plataforma, <strong>6 participantes</strong> responderam a um questionário informal de 10 perguntas sobre visual, facilidade de uso, utilidade do resumo por categoria, pontos de melhoria e nota geral:
+    Após testarem o aplicativo, <strong>6 participantes</strong> responderam a um questionário informal com 10 perguntas avaliando visual, clareza da tela, facilidade de cadastro, utilidade do resumo por categoria, pontos fracos e nota geral:
   </p>
   <ul>
     <li><strong>Nota média obtida:</strong> 8,6 / 10.</li>
-    <li><strong>Visual e usabilidade:</strong> 100% consideraram a interface limpa, fácil de entender sem tutorial e rápida para registrar gastos.</li>
-    <li><strong>Adoção:</strong> 100% afirmaram que usariam o EduFinanças no lugar de bloco de notas ou planilhas.</li>
-    <li><strong>Principais sugestões coletadas:</strong> adicionar botão de edição na tabela, confirmação antes de excluir, filtro por mês, limite de gasto por categoria, gráfico simples e modo escuro.</li>
+    <li><strong>Visual e facilidade de uso:</strong> 100% consideraram a interface limpa, intuitiva e rápida para registrar gastos.</li>
+    <li><strong>Adoção:</strong> 100% afirmaram que usariam o EduFinanças no lugar de planilhas ou bloco de notas.</li>
+    <li><strong>Melhorias sugeridas e evolução:</strong> parte dos pedidos levantados na pesquisa — como o botão de <strong>editar lançamentos</strong> e o <strong>gráfico visual na aba Analytics</strong> — já foi incorporada na versão atual; como próximos passos ficam confirmação ao excluir, filtro por mês, limite por categoria e modo escuro.</li>
   </ul>
 </body>
 </html>
