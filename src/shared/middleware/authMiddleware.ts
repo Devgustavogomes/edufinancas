@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from 'express';
 import { verifyToken } from '../auth/jwt.ts';
-import type { AuthPayload } from '../types/transaction.ts';
+import type { AuthPayload } from '../types/user.ts';
 
 export interface AuthenticatedRequest extends Request {
   user?: AuthPayload;

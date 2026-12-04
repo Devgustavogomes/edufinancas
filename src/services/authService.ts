@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import { hashPassword, signToken, verifyPassword } from '../auth/jwt.ts';
+import { hashPassword, signToken, verifyPassword } from '../shared/auth/jwt.ts';
 import { UserRepository } from '../repositories/userRepository.ts';
-import type { User } from '../types/transaction.ts';
+import type { User } from '../shared/types/user.ts';
 
 export class AuthService {
   private readonly userRepository: UserRepository;
@@ -11,27 +11,14 @@ export class AuthService {
   }
 
   public register(name: string, email: string, password: string): { token: string; user: User } {
-    const cleanName = (name || '').trim();
-    const cleanEmail = (email || '').trim().toLowerCase();
-
-    if (!cleanName || cleanName.length < 2) {
-      throw new Error('Informe um nome valido.');
-    }
-    if (!cleanEmail || !cleanEmail.includes('@')) {
-      throw new Error('Informe um e-mail valido.');
-    }
-    if (!password || password.length < 6) {
-      throw new Error('A senha deve ter pelo menos 6 caracteres.');
-    }
-
-    if (this.userRepository.findByEmail(cleanEmail)) {
+    if (this.userRepository.findByEmail(email)) {
       throw new Error('Este e-mail ja esta cadastrado.');
     }
 
     const user: User = {
       id: crypto.randomUUID().slice(0, 8),
-      name: cleanName,
-      email: cleanEmail,
+      name,
+      email,
       createdAt: new Date().toISOString()
     };
 
@@ -40,10 +27,9 @@ export class AuthService {
   }
 
   public login(email: string, password: string): { token: string; user: User } {
-    const cleanEmail = (email || '').trim().toLowerCase();
-    const row = this.userRepository.findByEmail(cleanEmail);
+    const row = this.userRepository.findByEmail(email);
 
-    if (!row || !verifyPassword(password || '', row.password_hash)) {
+    if (!row || !verifyPassword(password, row.password_hash)) {
       throw new Error('E-mail ou senha invalidos.');
     }
 

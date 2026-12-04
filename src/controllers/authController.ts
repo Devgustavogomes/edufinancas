@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import type { AuthenticatedRequest } from '../middleware/authMiddleware.ts';
+import type { AuthenticatedRequest } from '../shared/middleware/authMiddleware.ts';
 import { AuthService } from '../services/authService.ts';
 
 export class AuthController {

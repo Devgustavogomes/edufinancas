@@ -1,4 +1,6 @@
-import { CATEGORIES, type DailyPoint, type Transaction } from '../types/finance';
+import type { DailyPoint } from '../types/analytics';
+import { CATEGORIES } from '../types/category';
+import type { Transaction } from '../types/transaction';
 
 export function formatCurrency(value: number): string {
   return Number(value || 0).toLocaleString('pt-BR', {

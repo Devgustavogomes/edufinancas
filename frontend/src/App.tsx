@@ -7,20 +7,9 @@ import { SummaryCards } from './components/SummaryCards';
 import { TransactionForm } from './components/TransactionForm';
 import { TransactionList } from './components/TransactionList';
 import { createApiClient } from './services/api';
-import type {
-  ActiveTab,
-  CreateTransactionPayload,
-  DailyPoint,
-  FinanceSummary,
-  Transaction,
-  User
-} from './types/finance';
-
-interface AnalyticsResponse {
-  daily: DailyPoint[];
-  byCategory: Record<string, number>;
-  totalCount: number;
-}
+import type { ActiveTab, AnalyticsResponse, FinanceSummary } from './types/analytics';
+import type { CreateTransactionPayload, Transaction } from './types/transaction';
+import type { User } from './types/user';
 
 export default function App() {
   const [token, setToken] = useState<string>(() => localStorage.getItem('edufinancas_token') || '');
@@ -122,15 +111,15 @@ export default function App() {
 
   if (!token) {
     return (
-      <>
+      <div className="min-h-screen bg-gray-100 text-gray-900">
         <Header />
         <AuthForm alert={alert} onSubmit={handleAuth} />
-      </>
+      </div>
     );
   }
 
   return (
-    <>
+    <div className="min-h-screen bg-gray-100 text-gray-900 pb-10">
       <Header
         user={user}
         activeTab={activeTab}
@@ -138,21 +127,33 @@ export default function App() {
         onLogout={logout}
       />
 
-      <main className="container">
+      <main className="max-w-5xl mx-auto px-3 sm:px-6 mt-4 sm:mt-6 flex flex-col gap-4 sm:gap-5">
         <SummaryCards summary={summary} />
 
-        {alert && <div className={`alerta ${alert.type}`}>{alert.text}</div>}
+        {alert && (
+          <div
+            className={`px-4 py-3 rounded text-sm ${
+              alert.type === 'sucesso'
+                ? 'bg-emerald-100 text-emerald-800'
+                : 'bg-red-100 text-red-800'
+            }`}
+          >
+            {alert.text}
+          </div>
+        )}
 
         {activeTab === 'transactions' ? (
           <>
             <TransactionForm onCreate={handleCreateTransaction} />
-            <section className="grade-dupla">
-              <TransactionList
-                transactions={transactions}
-                filterCategory={filterCategory}
-                onFilterChange={setFilterCategory}
-                onRemove={handleRemoveTransaction}
-              />
+            <section className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+              <div className="lg:col-span-2">
+                <TransactionList
+                  transactions={transactions}
+                  filterCategory={filterCategory}
+                  onFilterChange={setFilterCategory}
+                  onRemove={handleRemoveTransaction}
+                />
+              </div>
               <CategorySummary byCategory={summary.byCategory} />
             </section>
           </>
@@ -164,6 +165,6 @@ export default function App() {
           />
         )}
       </main>
-    </>
+    </div>
   );
 }

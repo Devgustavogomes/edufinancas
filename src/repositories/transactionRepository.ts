@@ -1,5 +1,5 @@
-import { db } from '../database/sqlite.ts';
-import type { Transaction, TransactionKind } from '../types/transaction.ts';
+import { db } from '../shared/database/sqlite.ts';
+import type { Transaction, TransactionKind } from '../shared/types/transaction.ts';
 
 interface TransactionRow {
   id: string;

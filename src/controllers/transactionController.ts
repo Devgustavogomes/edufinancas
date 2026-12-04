@@ -1,7 +1,7 @@
 import type { Response } from 'express';
-import type { AuthenticatedRequest } from '../middleware/authMiddleware.ts';
 import { TransactionService } from '../services/transactionService.ts';
-import type { CreateTransactionInput } from '../types/transaction.ts';
+import type { AuthenticatedRequest } from '../shared/middleware/authMiddleware.ts';
+import type { CreateTransactionInput } from '../shared/types/transaction.ts';
 
 export class TransactionController {
   private readonly service: TransactionService;
@@ -13,14 +13,6 @@ export class TransactionController {
   public list = (req: AuthenticatedRequest, res: Response): void => {
     const category = typeof req.query.category === 'string' ? req.query.category : undefined;
     res.status(200).json(this.service.list(req.user!.id, category));
-  };
-
-  public summary = (req: AuthenticatedRequest, res: Response): void => {
-    res.status(200).json(this.service.getSummary(req.user!.id));
-  };
-
-  public analytics = (req: AuthenticatedRequest, res: Response): void => {
-    res.status(200).json(this.service.getAnalytics(req.user!.id));
   };
 
   public create = (req: AuthenticatedRequest, res: Response): void => {

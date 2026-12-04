@@ -1,4 +1,4 @@
-import type { DailyPoint } from '../types/finance';
+import type { DailyPoint } from '../types/analytics';
 import { formatCurrency, formatDate } from '../utils/format';
 
 interface TimeChartProps {
@@ -7,7 +7,7 @@ interface TimeChartProps {
 
 export function TimeChart({ points }: TimeChartProps) {
   if (points.length === 0) {
-    return <p className="vazio">Sem dados suficientes para exibir o gráfico.</p>;
+    return <p className="text-center text-gray-500 py-4 text-sm">Sem dados suficientes para exibir o gráfico.</p>;
   }
 
   const width = 760;
@@ -25,10 +25,10 @@ export function TimeChart({ points }: TimeChartProps) {
   const ticks = [0, 0.25, 0.5, 0.75, 1];
 
   return (
-    <div className="chart-wrap">
+    <div className="w-full overflow-x-auto">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="chart-svg"
+        className="w-full min-w-[480px] h-auto block"
         role="img"
         aria-label="Gráfico de entradas e gastos por data"
       >
@@ -108,12 +108,12 @@ export function TimeChart({ points }: TimeChartProps) {
         })}
       </svg>
 
-      <div className="chart-legenda">
-        <span>
-          <i className="dot dot-income" /> Entradas
+      <div className="flex gap-5 justify-center mt-2 text-xs sm:text-sm text-gray-600">
+        <span className="inline-flex items-center gap-1.5">
+          <i className="inline-block w-2.5 h-2.5 rounded-xs bg-emerald-600" /> Entradas
         </span>
-        <span>
-          <i className="dot dot-expense" /> Gastos
+        <span className="inline-flex items-center gap-1.5">
+          <i className="inline-block w-2.5 h-2.5 rounded-xs bg-red-600" /> Gastos
         </span>
       </div>
     </div>

@@ -1,5 +1,5 @@
-import { db } from '../database/sqlite.ts';
-import type { User } from '../types/transaction.ts';
+import { db } from '../shared/database/sqlite.ts';
+import type { User } from '../shared/types/user.ts';
 
 export interface UserRow {
   id: string;

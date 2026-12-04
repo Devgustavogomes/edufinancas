@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { hashPassword } from '../auth/jwt.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const DB_PATH = path.resolve(__dirname, '../../data/edufinancas.db');
+const DB_PATH = path.resolve(__dirname, '../../../data/edufinancas.db');
 
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
